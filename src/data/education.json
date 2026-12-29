@@ -1,0 +1,19 @@
+[
+  {
+    "id": "upnvj",
+    "institution": "Universitas Pembangunan Nasional Veteran Jakarta",
+    "program": "B.Sc. in Information Systems",
+    "period": "Aug 2018 – Jan 2023",
+    "badge": "GPA 3.95 / 4.00",
+    "note": "Undergraduate thesis: Clinics Information System built with CodeIgniter."
+  },
+  {
+    "id": "alterra",
+    "institution": "Alterra Academy",
+    "program": "React JS Front-End Engineer Bootcamp",
+    "period": "Feb 2022 – July 2022",
+    "badge": "MSIB Kampus Merdeka",
+    "note": "Intensive frontend engineering program covering modern React architectures and API integration.",
+    "tools": ["ReactJS", "GraphQL", "Tailwind CSS", "Ant Design"]
+  }
+]

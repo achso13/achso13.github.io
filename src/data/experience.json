@@ -1,0 +1,50 @@
+[
+  {
+    "id": "abhimantra",
+    "company": "PT Abhimantra Sistem Solusindo",
+    "role": "PHP Developer",
+    "period": "May 2026 – Present",
+    "scope": "ESDM Migas Government Suite",
+    "summary": "Developing mining documentation platforms and resolving complex UAT issues across government energy portals.",
+    "tools": ["Laravel", "PostgreSQL", "VueJS", "Azure DevOps", "Git"],
+    "isCurrent": true,
+    "highlights": [
+      "Assigned to the national ESDM Migas project suite.",
+      "Developed a mining book documentation website using Laravel and PostgreSQL.",
+      "Resolved UAT issues across Mining Auction, CMS Portal, HSE reporting, and executive reporting websites.",
+      "Integrated external core services via API including SSO, Employee Services, and email notifications.",
+      "Coordinated directly with users to gather requirements and maintained clear API documentation."
+    ]
+  },
+  {
+    "id": "empore",
+    "company": "PT Empore Hezer Tama",
+    "role": "Fullstack Developer",
+    "period": "July 2023 – May 2026",
+    "scope": "SaaS HRIS & ERP Integration · IT Team Lead",
+    "summary": "Built scalable SaaS HRIS systems, Odoo 14 Python integrations, and CI/CD pipelines while leading the IT team.",
+    "tools": ["Laravel", "VueJS", "Python", "Odoo 14", "PostgreSQL", "MySQL", "GitHub Actions"],
+    "highlights": [
+      "Built and maintained a SaaS HRIS platform and internal change-request websites using Laravel and VueJS.",
+      "Developed REST APIs for mobile applications backed by structured Postman documentation.",
+      "Created custom Odoo 14 modules integrated seamlessly with the HRIS core using Python.",
+      "Set up automated CI/CD pipelines with GitHub Actions to streamline server releases.",
+      "Led the IT team, managed weekly task assignments, and reported progress directly to the manager."
+    ]
+  },
+  {
+    "id": "dpd-ri",
+    "company": "Sekretariat Jenderal DPD RI",
+    "role": "Web Developer Intern",
+    "period": "May 2021 – Feb 2022",
+    "scope": "Government Web Platforms",
+    "summary": "Delivered an employee training system and hardened public parliamentary websites alongside UI/UX and security teams.",
+    "tools": ["CodeIgniter", "MySQL", "cPanel"],
+    "highlights": [
+      "Developed an employee training management system (SIJEDIK) using CodeIgniter and MySQL.",
+      "Redesigned and enhanced features across existing government web portals.",
+      "Collaborated closely with UI/UX designers and penetration testers to improve security and usability.",
+      "Deployed web applications to production environments via cPanel."
+    ]
+  }
+]

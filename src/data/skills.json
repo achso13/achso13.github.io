@@ -1,0 +1,38 @@
+[
+  {
+    "id": "frontend",
+    "index": "01",
+    "label": "Frontend",
+    "shortLabel": "FE",
+    "summary": "Reactive SPAs, design systems & high-contrast interfaces",
+    "roleNote": "Accessible, responsive UI layers tailored for enterprise portals and offline-ready PWAs.",
+    "items": ["VueJS", "React JS", "TypeScript", "Tailwind CSS", "Bootstrap", "jQuery"]
+  },
+  {
+    "id": "backend",
+    "index": "02",
+    "label": "Backend & API",
+    "shortLabel": "BE",
+    "summary": "Modular monoliths, REST APIs & ERP integrations",
+    "roleNote": "Secure multi-service APIs linking SSO, mobile apps, email notifications, and custom ERP modules.",
+    "items": ["Laravel", "PHP", "CodeIgniter", "Python", "Golang", "Odoo 14"]
+  },
+  {
+    "id": "database",
+    "index": "03",
+    "label": "Database",
+    "shortLabel": "DB",
+    "summary": "Relational schema design, indexing & legacy optimization",
+    "roleNote": "Structured relational modeling for HRIS, government documentation, and reporting suites.",
+    "items": ["PostgreSQL", "MySQL", "Firebase"]
+  },
+  {
+    "id": "devops",
+    "index": "04",
+    "label": "DevOps & Delivery",
+    "shortLabel": "OPS",
+    "summary": "Automated pipelines, API specs & zero-downtime releases",
+    "roleNote": "Streamlined CI/CD deployments, clear Postman API documentation, and UAT triage workflows.",
+    "items": ["Git", "GitHub Actions", "CI/CD", "Azure DevOps", "Postman"]
+  }
+]

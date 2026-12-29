@@ -1,0 +1,156 @@
+[
+  {
+    "id": "esdm-migas",
+    "code": "SYS-01",
+    "title": "ESDM Migas Portal Suite",
+    "subtitle": "National Energy Documentation & Reporting Ecosystem",
+    "category": "enterprise",
+    "year": "2026",
+    "role": "PHP Developer",
+    "statusLabel": "Enterprise · NDA",
+    "summary": "Mining book documentation platform, multi-portal UAT stabilization, and SSO/Employee Services API integration.",
+    "architectureLayer": "backend",
+    "techStack": ["Laravel", "PostgreSQL", "VueJS", "Azure DevOps", "REST API"],
+    "highlights": [
+      "Built the mining book documentation web system on Laravel and PostgreSQL.",
+      "Stabilized Mining Auction, CMS Portal, HSE, and executive reporting applications through UAT resolution.",
+      "Integrated SSO, Employee Services, and email notification pipelines via documented REST APIs."
+    ]
+  },
+  {
+    "id": "saas-hris",
+    "code": "SYS-02",
+    "title": "SaaS HRIS & Odoo 14 Core",
+    "subtitle": "Multi-Tenant Workforce & ERP Integration Platform",
+    "category": "enterprise",
+    "year": "2023–2026",
+    "role": "Fullstack Developer & IT Lead",
+    "statusLabel": "Enterprise · NDA",
+    "summary": "SaaS HRIS suite, mobile REST APIs, custom Python Odoo 14 sync modules, and automated GitHub Actions CI/CD.",
+    "architectureLayer": "devops",
+    "techStack": ["Laravel", "VueJS", "Python", "Odoo 14", "PostgreSQL", "MySQL", "GitHub Actions"],
+    "highlights": [
+      "Engineered core HRIS modules and internal change-request platforms with Laravel and VueJS.",
+      "Designed mobile-ready REST APIs with Postman documentation and custom Python Odoo 14 ERP modules.",
+      "Implemented automated CI/CD release workflows on GitHub Actions while leading weekly IT sprint tasks."
+    ]
+  },
+  {
+    "id": "nihonnote",
+    "code": "SYS-03",
+    "title": "NihonNote",
+    "subtitle": "Interactive JLPT N5 & N4 Study PWA",
+    "category": "webapp",
+    "year": "2026",
+    "role": "Creator & Frontend Engineer",
+    "statusLabel": "Live Production",
+    "summary": "Offline-ready JLPT N5/N4 learning PWA with 50 chapters, ~287 Kanji, 3D flashcards, TTS audio, and mock exams.",
+    "architectureLayer": "frontend",
+    "techStack": ["React", "TypeScript", "Tailwind CSS", "Framer Motion", "PWA"],
+    "highlights": [
+      "Modular JSON-driven curriculum across 50 chapters with furigana, romaji, peek mode, and Japanese TTS.",
+      "Dedicated Kanji catalog (~287 characters) with mastery tracking, 3D flip flashcards, and dynamic quizzes.",
+      "Offline-first PWA caching with JLPT exam timer simulation, backup export/import, and 60fps micro-animations."
+    ],
+    "liveUrl": "https://japanese-learning-gold.vercel.app",
+    "repoUrl": "https://github.com/achso13/japanese-learning"
+  },
+  {
+    "id": "school-portal-cms",
+    "code": "SYS-04",
+    "title": "School Portal & RBAC CMS",
+    "subtitle": "Fullstack Academic Profile & Admin Console",
+    "category": "webapp",
+    "year": "2026",
+    "role": "Fullstack Developer",
+    "statusLabel": "Live Prototype",
+    "summary": "Public school portal paired with a lazy-loaded Ant Design CMS, TipTap editor, org chart, and Go REST API.",
+    "architectureLayer": "database",
+    "techStack": ["React", "TypeScript", "Tailwind CSS", "Ant Design", "Golang", "Supabase"],
+    "highlights": [
+      "Built responsive public site covering hero slider, news, announcements, achievements, gallery lightbox, and PPDB.",
+      "Delivered role-based CMS (/admin) using lazy-loaded Ant Design v5 and TipTap rich-text editor.",
+      "Powered by a Golang (Gin + GORM + JWT) REST API with Supabase PostgreSQL and local SQLite fallback."
+    ],
+    "liveUrl": "https://company-profile-sekolah.vercel.app",
+    "repoUrl": "https://github.com/achso13/company-profile-sekolah"
+  },
+  {
+    "id": "sijedik-dpd",
+    "code": "SYS-05",
+    "title": "SIJEDIK DPD RI",
+    "subtitle": "Employee Training Data Management System",
+    "category": "government",
+    "year": "2022",
+    "role": "Backend Developer",
+    "statusLabel": "Live Government",
+    "summary": "Internal government web application for managing civil servant training records and reporting workflows.",
+    "architectureLayer": "backend",
+    "techStack": ["CodeIgniter", "PHP", "MySQL", "Bootstrap"],
+    "highlights": [
+      "Architected backend workflows and relational MySQL schemas for employee training administration.",
+      "Partnered with UI designers to ship a clean, accessible Bootstrap interface.",
+      "Validated security and usability alongside penetration testers prior to cPanel production rollout."
+    ],
+    "liveUrl": "https://sijedik.dpd.go.id/"
+  },
+  {
+    "id": "jdih-dpd",
+    "code": "SYS-06",
+    "title": "JDIH DPD RI",
+    "subtitle": "Legal Documentation & Information Network",
+    "category": "government",
+    "year": "2022",
+    "role": "Frontend Developer",
+    "statusLabel": "Live Government",
+    "summary": "Public legal information portal redesign for Dewan Perwakilan Daerah Republik Indonesia.",
+    "architectureLayer": "frontend",
+    "techStack": ["Yii2", "Bootstrap", "PHP"],
+    "highlights": [
+      "Revamped public-facing templates and responsive navigation for legal regulation archives.",
+      "Translated UI/UX design specs into maintainable Bootstrap views within an existing Yii2 codebase.",
+      "Improved readability and mobile accessibility across high-traffic parliamentary document pages."
+    ],
+    "liveUrl": "https://jdih.dpd.go.id/"
+  },
+  {
+    "id": "berkabar",
+    "code": "SYS-07",
+    "title": "Berkabar News App",
+    "subtitle": "GraphQL-Powered News Reader",
+    "category": "webapp",
+    "year": "2022",
+    "role": "Frontend Developer",
+    "statusLabel": "Live Production",
+    "summary": "Individual capstone news web app built during Alterra Academy ReactJS Bootcamp using GraphQL.",
+    "architectureLayer": "frontend",
+    "techStack": ["ReactJS", "Tailwind CSS", "GraphQL"],
+    "highlights": [
+      "Integrated GraphQL queries for dynamic article feeds, categorization, and responsive reading views.",
+      "Crafted a fast, utility-first UI system with ReactJS and Tailwind CSS.",
+      "Deployed publicly on a custom subdomain with clean component separation."
+    ],
+    "liveUrl": "https://berkabar.achso.my.id/",
+    "repoUrl": "https://github.com/achso13/mini-project_achmad-solehuddin"
+  },
+  {
+    "id": "vaccine-booking",
+    "code": "SYS-08",
+    "title": "Vaccine Booking System",
+    "subtitle": "Collaborative Scheduling & Analytics Dashboard",
+    "category": "webapp",
+    "year": "2022",
+    "role": "Frontend Developer (Team)",
+    "statusLabel": "Live Demo",
+    "summary": "Cross-functional bootcamp project delivering vaccination booking flows and interactive analytics charts.",
+    "architectureLayer": "database",
+    "techStack": ["ReactJS", "Ant Design", "REST API", "Chart.js"],
+    "highlights": [
+      "Built appointment scheduling views and admin management tables using ReactJS and Ant Design.",
+      "Visualized booking metrics and vaccination summaries using Chart.js and REST API feeds.",
+      "Collaborated across frontend, backend, and UI/UX roles on iterative sprint deliveries."
+    ],
+    "liveUrl": "https://getvaccine-16.netlify.app/",
+    "repoUrl": "https://github.com/achso13/FrontEnd"
+  }
+]
