@@ -1,7 +1,8 @@
 import { Component, useMemo, type ReactNode } from 'react';
 import { Canvas } from '@react-three/fiber';
-import { Environment, Lightformer } from '@react-three/drei';
-import { Bloom, EffectComposer } from '@react-three/postprocessing';
+import { ContactShadows, Environment, Lightformer } from '@react-three/drei';
+import { Bloom, EffectComposer, ToneMapping } from '@react-three/postprocessing';
+import { ToneMappingMode } from 'postprocessing';
 import * as THREE from 'three';
 import type { ArchitectureLayerId, PageId, ProjectItem } from '../../types/portfolio';
 import CameraRig from './CameraRig';
@@ -27,6 +28,8 @@ export interface MonolithCanvasProps {
   activeProject: ProjectItem;
   projectSwapKey: number;
   resetToken: number;
+  forceExplode: boolean;
+  autoRotate: boolean;
   onSelectLayer: (layer: ArchitectureLayerId) => void;
   onSelectExperience: (index: number) => void;
   onCycleProject: () => void;
@@ -40,6 +43,8 @@ export default function MonolithCanvas({
   activeProject,
   projectSwapKey,
   resetToken,
+  forceExplode,
+  autoRotate,
   onSelectLayer,
   onSelectExperience,
   onCycleProject,
@@ -54,16 +59,18 @@ export default function MonolithCanvas({
     return <FallbackCoreBackdrop />;
   }
 
+  const useDesktopPostFx = !isMobile && webgl2Ready;
+
   return (
     <ThreeErrorBoundary>
       <div
         className="h-full w-full"
-        aria-label="Interactive 3D server monolith architecture"
+        aria-label="Interactive 3D HD server monolith architecture"
       >
         <Canvas
-          dpr={isMobile ? [1, 1.25] : [1, 2]}
+          dpr={isMobile ? [1, 1.5] : [1, 1.75]}
           camera={{
-            position: isMobile ? [2.4, 0.85, 7.2] : [2.5, 0.85, 6.2],
+            position: isMobile ? [2.5, 0.85, 7.6] : [2.75, 0.9, 6.85],
             fov: isMobile ? 46 : 40,
             near: 0.1,
             far: 45,
@@ -71,8 +78,10 @@ export default function MonolithCanvas({
           gl={{
             antialias: true,
             alpha: false,
-            toneMapping: THREE.ACESFilmicToneMapping,
-            toneMappingExposure: 1.08,
+            toneMapping: useDesktopPostFx
+              ? THREE.NoToneMapping
+              : THREE.ACESFilmicToneMapping,
+            toneMappingExposure: 1.06,
             powerPreference: 'high-performance',
           }}
           onCreated={({ gl }) => {
@@ -86,58 +95,58 @@ export default function MonolithCanvas({
           }}
         >
           <color attach="background" args={['#141414']} />
-          <fog attach="fog" args={['#141414', 9.5, 24]} />
+          <fog attach="fog" args={['#141414', 10.5, 25]} />
 
-          {/* Procedural studio reflections — zero external HDRI/CDN fetch */}
+          {/* Procedural Studio Cyclorama Reflections (Zero External CDN Fetch) */}
           <Environment resolution={256} frames={1}>
             <Lightformer
               form="rect"
-              intensity={3.0}
-              position={[0, 6, 4]}
+              intensity={3.6}
+              position={[0, 7, 4]}
               rotation={[Math.PI / 2, 0, 0]}
-              scale={[12, 8, 1]}
+              scale={[14, 9, 1]}
               color="#ffffff"
             />
             <Lightformer
               form="rect"
-              intensity={2.4}
-              position={[6, 2, 6]}
-              rotation={[0, -Math.PI / 2.6, 0]}
-              scale={[8, 9, 1]}
+              intensity={2.8}
+              position={[7, 2.5, 6]}
+              rotation={[0, -Math.PI / 2.5, 0]}
+              scale={[8, 10, 1]}
               color="#f5f5f5"
             />
             <Lightformer
               form="rect"
-              intensity={1.9}
-              position={[-6, 3, 5]}
-              rotation={[0, Math.PI / 2.4, 0]}
-              scale={[8, 8, 1]}
-              color="#d4d4d4"
+              intensity={2.2}
+              position={[-6, 3.2, 5.5]}
+              rotation={[0, Math.PI / 2.3, 0]}
+              scale={[9, 9, 1]}
+              color="#e5e5e5"
             />
             <Lightformer
               form="rect"
               intensity={2.4}
-              position={[-6, 1, -3]}
+              position={[-7, 1, -3]}
               rotation={[0, Math.PI / 2, 0]}
-              scale={[6, 6, 1]}
+              scale={[6, 7, 1]}
               color="#b91c1c"
             />
             <Lightformer
               form="ring"
-              intensity={1.6}
+              intensity={1.8}
               position={[0, -5, 2]}
               rotation={[-Math.PI / 2, 0, 0]}
               scale={10}
-              color="#525252"
+              color="#5c5c5c"
             />
           </Environment>
 
-          <ambientLight intensity={0.62} />
-          <hemisphereLight args={['#f5f5f5', '#2b2b2b', 0.65]} />
-          <directionalLight position={[6, 7, 6]} intensity={1.65} color="#ffffff" />
-          <directionalLight position={[-5, 3, 4]} intensity={0.75} color="#d4d4d4" />
-          <directionalLight position={[-6, 2, -4]} intensity={0.85} color="#dc2626" />
-          <pointLight position={[0, 0.16, -0.25]} intensity={2.6} distance={4.5} color="#ef4444" decay={2} />
+          <ambientLight intensity={0.58} />
+          <hemisphereLight args={['#ffffff', '#2e2e2e', 0.7]} />
+          <directionalLight position={[6, 7, 6]} intensity={1.75} color="#ffffff" />
+          <directionalLight position={[-5, 3, 5]} intensity={0.85} color="#e5e5e5" />
+          <directionalLight position={[-6, 2, -4]} intensity={0.85} color="#b91c1c" />
+          <pointLight position={[0, 0.16, -0.25]} intensity={2.4} distance={4.2} color="#dc2626" decay={2} />
 
           <ServerMonolith
             activePage={activePage}
@@ -145,23 +154,39 @@ export default function MonolithCanvas({
             activeExperienceIndex={activeExperienceIndex}
             activeProject={activeProject}
             projectSwapKey={projectSwapKey}
+            forceExplode={forceExplode}
             onSelectLayer={onSelectLayer}
             onSelectExperience={onSelectExperience}
             onCycleProject={onCycleProject}
             isMobile={isMobile}
           />
 
+          {!isMobile && (
+            <ContactShadows
+              position={[0, -1.94, 0]}
+              frames={1}
+              opacity={0.45}
+              scale={5.2}
+              blur={2.4}
+              far={3.5}
+              resolution={256}
+              color="#000000"
+            />
+          )}
+
           <CameraRig
             activePage={activePage}
             isMobile={isMobile}
             resetToken={resetToken}
+            autoRotate={autoRotate}
             onUserOrbitChange={onUserOrbitChange}
           />
 
-          {!isMobile && webgl2Ready && (
+          {useDesktopPostFx && (
             <PostEffectsBoundary>
               <EffectComposer multisampling={0}>
-                <Bloom mipmapBlur luminanceThreshold={1.0} intensity={0.68} radius={0.62} />
+                <Bloom mipmapBlur luminanceThreshold={1.15} intensity={0.48} radius={0.55} />
+                <ToneMapping mode={ToneMappingMode.AGX} />
               </EffectComposer>
             </PostEffectsBoundary>
           )}
