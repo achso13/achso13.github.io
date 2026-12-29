@@ -9,6 +9,7 @@ export default defineConfig({
       output: {
         manualChunks: {
           'three-vendor': ['three', '@react-three/fiber', '@react-three/drei'],
+          'postprocessing-vendor': ['postprocessing', '@react-three/postprocessing'],
         },
       },
     },

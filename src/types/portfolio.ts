@@ -1,3 +1,5 @@
+export type PageId = 'home' | 'about' | 'experience' | 'projects' | 'contact';
+
 export type ArchitectureLayerId = 'frontend' | 'backend' | 'database' | 'devops';
 
 export interface KpiMetric {

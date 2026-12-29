@@ -1,10 +1,10 @@
-# Aturan Proyek — Portfolio `achso13.github.io` (v4.0)
+# Aturan Proyek — Portfolio `achso13.github.io` (v4.1)
 
 Dokumen ini adalah panduan kerja untuk repo portofolio personal **Achmad Solehuddin** (`https://achso.my.id`). Aturan proyek ini mengutamakan kesederhanaan, konsistensi data JSON, dan verifikasi nyata.
 
 ## 1. Gambaran Proyek
-- **Stack**: Vite 6 + React 18 + TypeScript + Tailwind CSS 3 + React Three Fiber (`three`, `@react-three/drei`) + Vitest + ESLint 9.
-- **Konsep Visual**: *Interactive 3D Fullstack System Core* dengan palet obsidian `#171717`, surface gelap transparan, dan aksen crimson `#b91c1c`.
+- **Stack**: Vite 6 + React 18 + TypeScript + Tailwind CSS 3 + React Three Fiber (`three`, `@react-three/drei`, `@react-three/postprocessing`) + Vitest + ESLint 9.
+- **Konsep Visual**: Strict 1-screen (`100dvh`) *Brutalist-Editorial Minimal* dengan panggung 3D *Precision Fullstack Server Monolith* (brushed obsidian `#141414`/`#171717`, aksen crimson `#b91c1c`, navigasi menu/keyboard `1–5`, koreografi kamera + *free OrbitControls inspect*).
 - **Deployment**: otomatis melalui Vercel (`vercel.json`) dari branch `main` dengan domain `achso.my.id` yang diatur di Vercel Dashboard.
 
 ## 2. Gaya Jawaban & Hemat Token

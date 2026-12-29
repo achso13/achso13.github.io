@@ -16,6 +16,18 @@ export function isWebGLAvailable(): boolean {
   }
 }
 
+export function isWebGL2Available(): boolean {
+  if (typeof window === 'undefined' || typeof document === 'undefined') {
+    return false;
+  }
+  try {
+    const canvas = document.createElement('canvas');
+    return Boolean(canvas.getContext('webgl2'));
+  } catch {
+    return false;
+  }
+}
+
 export function useReducedMotion(): boolean {
   const [reduced, setReduced] = useState<boolean>(() => {
     if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
@@ -37,7 +49,7 @@ export function useReducedMotion(): boolean {
   return reduced;
 }
 
-export function useIsMobile(breakpoint = 768): boolean {
+export function useIsMobile(breakpoint = 1024): boolean {
   const [isMobile, setIsMobile] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
     return window.innerWidth < breakpoint;
