@@ -8,7 +8,7 @@ Interactive 3D Fullstack Developer portfolio built for [achso.my.id](https://ach
 - **3D Scene**: Three.js, React Three Fiber (`@react-three/fiber`), `@react-three/drei`
 - **Data Layer**: Modular JSON files under `src/data/` typed via `src/types/portfolio.ts`
 - **Testing & Lint**: Vitest, React Testing Library, ESLint 9
-- **Deployment**: GitHub Actions → GitHub Pages (`public/CNAME`)
+- **Deployment**: Vercel (`vercel.json`, auto-deploy from `main`, custom domain `achso.my.id` configured in Vercel Dashboard)
 
 ## Local Development
 
@@ -36,4 +36,4 @@ All personal data, skills, experience, education, and project entries live in mo
 - `src/data/education.json` — academic & bootcamp entries
 - `src/data/projects.json` — showcase projects (supports optional `image` field)
 
-Static assets (latest CV PDF, avatar, logo, favicon, and `CNAME`) are stored inside `public/`.
+Static assets (latest CV PDF, avatar, logo, and favicon) are stored inside `public/`.

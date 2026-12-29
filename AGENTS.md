@@ -5,7 +5,7 @@ Dokumen ini adalah panduan kerja untuk repo portofolio personal **Achmad Solehud
 ## 1. Gambaran Proyek
 - **Stack**: Vite 6 + React 18 + TypeScript + Tailwind CSS 3 + React Three Fiber (`three`, `@react-three/drei`) + Vitest + ESLint 9.
 - **Konsep Visual**: *Interactive 3D Fullstack System Core* dengan palet obsidian `#171717`, surface gelap transparan, dan aksen crimson `#b91c1c`.
-- **Deployment**: otomatis melalui GitHub Actions (`.github/workflows/deploy.yml`) ke GitHub Pages dengan domain `achso.my.id` (`public/CNAME`).
+- **Deployment**: otomatis melalui Vercel (`vercel.json`) dari branch `main` dengan domain `achso.my.id` yang diatur di Vercel Dashboard.
 
 ## 2. Gaya Jawaban & Hemat Token
 - Jawab dalam **bahasa Indonesia** secara singkat, padat, dan *on-point*.
@@ -15,7 +15,7 @@ Dokumen ini adalah panduan kerja untuk repo portofolio personal **Achmad Solehud
 - Seluruh konten teks, kontak, skill, pengalaman, pendidikan, dan showcase proyek disimpan di `src/data/*.json`:
   - `profile.json`, `skills.json`, `experience.json`, `education.json`, `projects.json`.
 - Setiap perubahan struktur JSON wajib selaras dengan tipe di `src/types/portfolio.ts` dan test di `src/test/data.test.ts`.
-- Aset statis (`CNAME`, `favicon.ico`, `doc/CV_Achmad_Solehuddin.pdf`, `img/*`) disimpan di folder `public/`.
+- Aset statis (`favicon.ico`, `doc/CV_Achmad_Solehuddin.pdf`, `img/*`) disimpan di folder `public/`.
 - Jaga copywriting tetap ringkas (*scannable*), dalam bahasa Inggris, dan tanpa dinding teks.
 - Di scene 3D (`src/components/three/`), hindari fetch aset eksternal (HDRI/texture/font CDN) agar rendering andal dan cepat; selalu sediakan fallback non-WebGL dan dukungan `prefers-reduced-motion`.
 
