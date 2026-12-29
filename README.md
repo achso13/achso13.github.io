@@ -1,28 +1,39 @@
-# Portfolio Website v.2.0
+# Achmad Solehuddin — Portfolio v4.0
 
-Portfolio Website made with:
-1. TailwindCSS
-2. Typed.js
+Interactive 3D Fullstack Developer portfolio built for [achso.my.id](https://achso.my.id).
 
-## What changes?
-1. Change css framework from bootstrap to tailwindcss
-2. Update User Interface looks
-3. Update content
+## Tech Stack
 
-## How to Install
+- **UI & Build**: React 18, Vite 6, TypeScript, Tailwind CSS 3, Lucide Icons
+- **3D Scene**: Three.js, React Three Fiber (`@react-three/fiber`), `@react-three/drei`
+- **Data Layer**: Modular JSON files under `src/data/` typed via `src/types/portfolio.ts`
+- **Testing & Lint**: Vitest, React Testing Library, ESLint 9
+- **Deployment**: GitHub Actions → GitHub Pages (`public/CNAME`)
 
-### 1. Install Tailwind using npm
+## Local Development
 
-install TailwindCSS by using typing this code in CLI. 
+```bash
+npm install
+npm run dev
+```
 
-``
-npm install -D tailwindcss
-npx tailwindcss init
-``
+## Verification
 
-### 2. Build Tailwind
+```bash
+npm run lint
+npm run typecheck
+npm test
+npm run build
+```
 
-``
-npx tailwindcss -i ./src/css/tailwind.css -o ./dist/tailwind.css --watch
-``
+## Updating Portfolio Content
 
+All personal data, skills, experience, education, and project entries live in modular JSON files:
+
+- `src/data/profile.json` — bio, contact links, CV URL, and hero metrics
+- `src/data/skills.json` — 4 architecture layers synced with the 3D core nodes
+- `src/data/experience.json` — career timeline and modal highlights
+- `src/data/education.json` — academic & bootcamp entries
+- `src/data/projects.json` — showcase projects (supports optional `image` field)
+
+Static assets (latest CV PDF, avatar, logo, favicon, and `CNAME`) are stored inside `public/`.

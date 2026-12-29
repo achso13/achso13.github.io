@@ -1,0 +1,24 @@
+{
+  "name": "Achmad Solehuddin",
+  "shortName": "ACHSO",
+  "role": "Fullstack Developer",
+  "headline": "Architecting Scalable SaaS & Government Web Systems.",
+  "subheadline": "End-to-end engineering with Laravel, VueJS, React, PostgreSQL & automated CI/CD.",
+  "bio": "Fullstack Developer with 3+ years of experience building scalable SaaS HRIS platforms and national government web systems. Focused on clean REST APIs, legacy optimization, third-party system integration, and reliable CI/CD delivery.",
+  "location": "Depok, West Java, Indonesia",
+  "availability": "Open to software engineering collaboration & technical discussions.",
+  "email": "achmadsolehuddin230@gmail.com",
+  "phoneDisplay": "+62 851-5687-9802",
+  "whatsappUrl": "https://wa.me/6285156879802",
+  "githubUrl": "https://github.com/achso13",
+  "linkedinUrl": "https://linkedin.com/in/achso13",
+  "cvUrl": "/doc/CV_Achmad_Solehuddin.pdf",
+  "avatarUrl": "/img/about-photo.png",
+  "logoUrl": "/img/nav-logo.png",
+  "contactEndpoint": "https://script.google.com/macros/s/AKfycby8GM2FSItDB5VSZBOhs6P5so9c8TnNk3TndtNOgWs3QH-aIQgY9CLnyCvAnzQqHVbF/exec",
+  "metrics": [
+    { "label": "Experience", "value": "3+ Yrs" },
+    { "label": "GPA (IS)", "value": "3.95" },
+    { "label": "Shipped Systems", "value": "8+" }
+  ]
+}
