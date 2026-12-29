@@ -9,6 +9,8 @@ vi.mock('../components/three/MonolithCanvas', () => ({
     activeLayer,
     activeExperienceIndex,
     activeProject,
+    forceExplode,
+    autoRotate,
     onSelectLayer,
     onSelectExperience,
     onCycleProject,
@@ -19,6 +21,8 @@ vi.mock('../components/three/MonolithCanvas', () => ({
       data-active-layer={activeLayer}
       data-active-exp={activeExperienceIndex}
       data-active-project={activeProject.id}
+      data-force-explode={String(forceExplode)}
+      data-auto-rotate={String(autoRotate)}
     >
       <button type="button" onClick={() => onSelectLayer('database')}>
         Mock 3D Blade DB
@@ -35,7 +39,7 @@ vi.mock('../components/three/MonolithCanvas', () => ({
 
 import App from '../App';
 
-describe('Portfolio v4.1 1-Screen Spatial App', () => {
+describe('Portfolio v4.2 1-Screen Spatial HD App', () => {
   it('renders single h1 on Home and navigates across all 5 pages via menu and keyboard keys 1-5', async () => {
     const user = userEvent.setup();
     render(<App />);
@@ -58,6 +62,21 @@ describe('Portfolio v4.1 1-Screen Spatial App', () => {
 
     await user.keyboard('1');
     expect(screen.getByTestId('mock-monolith-canvas')).toHaveAttribute('data-active-page', 'home');
+  });
+
+  it('toggles Explode and Spin (Auto-Rotate) 3D inspection controls', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    const canvas = screen.getByTestId('mock-monolith-canvas');
+    expect(canvas).toHaveAttribute('data-force-explode', 'false');
+    expect(canvas).toHaveAttribute('data-auto-rotate', 'false');
+
+    await user.click(document.getElementById('toggle-explode-btn')!);
+    expect(canvas).toHaveAttribute('data-force-explode', 'true');
+
+    await user.click(document.getElementById('toggle-autorotate-btn')!);
+    expect(canvas).toHaveAttribute('data-auto-rotate', 'true');
   });
 
   it('syncs stack blades bidirectionally between 3D monolith and About view', async () => {

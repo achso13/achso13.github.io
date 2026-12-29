@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Layers, RefreshCw } from 'lucide-react';
 import profileData from './data/profile.json';
 import skillsData from './data/skills.json';
 import experienceData from './data/experience.json';
@@ -39,6 +40,8 @@ export default function App() {
   const [projectSwapKey, setProjectSwapKey] = useState(0);
   const [hasUserOrbited, setHasUserOrbited] = useState(false);
   const [cameraResetToken, setCameraResetToken] = useState(0);
+  const [forceExplode, setForceExplode] = useState(false);
+  const [autoRotate, setAutoRotate] = useState(false);
 
   const filteredProjects = useMemo(
     () =>
@@ -113,6 +116,8 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [activePage, handleNextProject, handlePrevProject]);
 
+  const isExplodeActive = forceExplode || activePage === 'about';
+
   return (
     <div className="flex h-dvh w-screen flex-col overflow-hidden bg-[#141414] text-white">
       <TopNav
@@ -133,11 +138,45 @@ export default function App() {
             activeProject={activeProject}
             projectSwapKey={projectSwapKey}
             resetToken={cameraResetToken}
+            forceExplode={forceExplode}
+            autoRotate={autoRotate}
             onSelectLayer={handle3DSelectLayer}
             onSelectExperience={handle3DSelectExperience}
             onCycleProject={handleNextProject}
             onUserOrbitChange={setHasUserOrbited}
           />
+
+          {/* Ultra-minimal 3D inspection corner dock */}
+          <div className="pointer-events-auto absolute bottom-3 right-3 z-20 flex items-center gap-1.5 lg:bottom-6 lg:right-8">
+            <button
+              id="toggle-explode-btn"
+              type="button"
+              aria-pressed={isExplodeActive}
+              onClick={() => setForceExplode((prev) => !prev)}
+              className={`inline-flex items-center gap-1.5 border px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] transition-colors ${
+                isExplodeActive
+                  ? 'border-red-700 bg-red-700/90 text-white'
+                  : 'border-white/15 bg-[#141414]/80 text-neutral-300 hover:border-white/40 hover:text-white'
+              }`}
+            >
+              <Layers className="h-3 w-3" />
+              <span>Explode</span>
+            </button>
+            <button
+              id="toggle-autorotate-btn"
+              type="button"
+              aria-pressed={autoRotate}
+              onClick={() => setAutoRotate((prev) => !prev)}
+              className={`inline-flex items-center gap-1.5 border px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] transition-colors ${
+                autoRotate
+                  ? 'border-red-700 bg-red-700/90 text-white'
+                  : 'border-white/15 bg-[#141414]/80 text-neutral-300 hover:border-white/40 hover:text-white'
+              }`}
+            >
+              <RefreshCw className={`h-3 w-3 ${autoRotate ? 'animate-spin' : ''}`} />
+              <span>Spin</span>
+            </button>
+          </div>
         </div>
 
         {/* Left editorial veil only on desktop so the right ~54% stays completely unobstructed 3D */}

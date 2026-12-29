@@ -1,11 +1,11 @@
-# Achmad Solehuddin — Portfolio v4.1
+# Achmad Solehuddin — Portfolio v4.2
 
-Strict 1-screen (`100dvh`) spatial 3D Fullstack Developer portfolio built for [achso.my.id](https://achso.my.id). Navigate across **Home, About, Experience, Projects, and Contact** via the menu bar (or keys `1–5`) while the procedural 3D **Server Monolith** animates between states.
+Strict 1-screen (`100dvh`) spatial 3D Fullstack Developer portfolio built for [achso.my.id](https://achso.my.id). Navigate across **Home, About, Experience, Projects, and Contact** via the menu bar (or keys `1–5`) while the procedural **HD Industrial Server Monolith** animates between states.
 
 ## Tech Stack
 
 - **UI & Build**: React 18, Vite 6, TypeScript, Tailwind CSS 3, Lucide Icons
-- **3D Scene**: Three.js, React Three Fiber (`@react-three/fiber`), `@react-three/drei`, `@react-three/postprocessing`
+- **3D Scene**: Three.js, React Three Fiber (`@react-three/fiber`), `@react-three/drei`, `@react-three/postprocessing` (Bloom, AGX ToneMapping)
 - **Data Layer**: Modular JSON files under `src/data/` typed via `src/types/portfolio.ts`
 - **Testing & Lint**: Vitest, React Testing Library, ESLint 9
 - **Deployment**: Vercel (`vercel.json`, auto-deploy from `main`, custom domain `achso.my.id` configured in Vercel Dashboard)
