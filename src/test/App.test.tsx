@@ -1,19 +1,33 @@
-import { render, screen, within } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import type { ArchitectureLayerId } from '../types/portfolio';
+import type { MonolithCanvasProps } from '../components/three/MonolithCanvas';
 
-vi.mock('../components/three/SystemCoreCanvas', () => ({
+vi.mock('../components/three/MonolithCanvas', () => ({
   default: ({
+    activePage,
     activeLayer,
+    activeExperienceIndex,
+    activeProject,
     onSelectLayer,
-  }: {
-    activeLayer: ArchitectureLayerId;
-    onSelectLayer: (layer: ArchitectureLayerId) => void;
-  }) => (
-    <div data-testid="mock-3d-canvas" data-active-layer={activeLayer}>
+    onSelectExperience,
+    onCycleProject,
+  }: MonolithCanvasProps) => (
+    <div
+      data-testid="mock-monolith-canvas"
+      data-active-page={activePage}
+      data-active-layer={activeLayer}
+      data-active-exp={activeExperienceIndex}
+      data-active-project={activeProject.id}
+    >
       <button type="button" onClick={() => onSelectLayer('database')}>
-        Mock Select DB
+        Mock 3D Blade DB
+      </button>
+      <button type="button" onClick={() => onSelectExperience(1)}>
+        Mock 3D Rack 2
+      </button>
+      <button type="button" onClick={() => onCycleProject()}>
+        Mock 3D Cycle Project
       </button>
     </div>
   ),
@@ -21,78 +35,106 @@ vi.mock('../components/three/SystemCoreCanvas', () => ({
 
 import App from '../App';
 
-describe('Portfolio v4.0 App interactions', () => {
-  it('renders a single h1 and syncs architecture layers across 3D, HUD, and explorer', async () => {
+describe('Portfolio v4.1 1-Screen Spatial App', () => {
+  it('renders single h1 on Home and navigates across all 5 pages via menu and keyboard keys 1-5', async () => {
     const user = userEvent.setup();
     render(<App />);
 
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Achmad Solehuddin');
-    expect(screen.getByTestId('mock-3d-canvas')).toHaveAttribute('data-active-layer', 'backend');
+    expect(screen.getByTestId('mock-monolith-canvas')).toHaveAttribute('data-active-page', 'home');
 
-    await user.click(screen.getByRole('button', { name: 'Mock Select DB' }));
-    expect(screen.getByTestId('mock-3d-canvas')).toHaveAttribute('data-active-layer', 'database');
-    expect(document.getElementById('hero-hud-layer-label')).toHaveTextContent('03 / DATABASE');
-    expect(document.getElementById('arch-active-title')).toHaveTextContent('Database');
+    await user.click(document.getElementById('nav-tab-about')!);
+    expect(screen.getByTestId('mock-monolith-canvas')).toHaveAttribute('data-active-page', 'about');
 
-    await user.click(document.getElementById('arch-tab-frontend')!);
-    expect(screen.getByTestId('mock-3d-canvas')).toHaveAttribute('data-active-layer', 'frontend');
-    expect(document.getElementById('hero-hud-layer-label')).toHaveTextContent('01 / FRONTEND');
+    await user.keyboard('3');
+    expect(screen.getByTestId('mock-monolith-canvas')).toHaveAttribute('data-active-page', 'experience');
+
+    await user.keyboard('4');
+    expect(screen.getByTestId('mock-monolith-canvas')).toHaveAttribute('data-active-page', 'projects');
+
+    await user.keyboard('5');
+    expect(screen.getByTestId('mock-monolith-canvas')).toHaveAttribute('data-active-page', 'contact');
+
+    await user.keyboard('1');
+    expect(screen.getByTestId('mock-monolith-canvas')).toHaveAttribute('data-active-page', 'home');
   });
 
-  it('opens and closes the experience detail modal', async () => {
+  it('syncs stack blades bidirectionally between 3D monolith and About view', async () => {
     const user = userEvent.setup();
     render(<App />);
 
-    await user.click(document.getElementById('exp-card-empore')!);
-    const dialog = screen.getByRole('dialog');
-    expect(within(dialog).getByText('PT Empore Hezer Tama')).toBeInTheDocument();
-    expect(within(dialog).getByText(/Odoo 14 modules/i)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Mock 3D Blade DB' }));
+    const canvas = screen.getByTestId('mock-monolith-canvas');
+    expect(canvas).toHaveAttribute('data-active-page', 'about');
+    expect(canvas).toHaveAttribute('data-active-layer', 'database');
+    expect(document.getElementById('about-active-layer-title')).toHaveTextContent('Database');
 
-    await user.click(document.getElementById('exp-modal-close')!);
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    await user.click(document.getElementById('about-layer-frontend')!);
+    expect(canvas).toHaveAttribute('data-active-layer', 'frontend');
+    expect(document.getElementById('about-active-layer-title')).toHaveTextContent('Frontend');
   });
 
-  it('filters showcase projects by category and opens project case study modal', async () => {
+  it('syncs experience rack cartridges and toggles between Work and Education', async () => {
     const user = userEvent.setup();
     render(<App />);
 
-    expect(document.querySelectorAll('[id^="project-card-"]')).toHaveLength(8);
+    await user.click(screen.getByRole('button', { name: 'Mock 3D Rack 2' }));
+    const canvas = screen.getByTestId('mock-monolith-canvas');
+    expect(canvas).toHaveAttribute('data-active-page', 'experience');
+    expect(canvas).toHaveAttribute('data-active-exp', '1');
+    expect(document.getElementById('exp-active-role')).toHaveTextContent('Fullstack Developer');
+
+    await user.click(document.getElementById('exp-select-dpd-ri')!);
+    expect(canvas).toHaveAttribute('data-active-exp', '2');
+    expect(document.getElementById('exp-active-role')).toHaveTextContent('Web Developer Intern');
+
+    await user.click(document.getElementById('exp-mode-edu')!);
+    expect(screen.getByText(/Universitas Pembangunan Nasional Veteran Jakarta/i)).toBeInTheDocument();
+  });
+
+  it('filters projects, cycles cartridges, and syncs active project to 3D live slab', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.click(document.getElementById('nav-tab-projects')!);
+    const canvas = screen.getByTestId('mock-monolith-canvas');
+    expect(document.getElementById('project-counter')).toHaveTextContent('01 / 08');
+    expect(canvas).toHaveAttribute('data-active-project', 'esdm-migas');
 
     await user.click(document.getElementById('filter-enterprise')!);
-    expect(document.querySelectorAll('[id^="project-card-"]')).toHaveLength(2);
+    expect(document.getElementById('project-counter')).toHaveTextContent('01 / 02');
 
     await user.click(document.getElementById('filter-government')!);
-    expect(document.querySelectorAll('[id^="project-card-"]')).toHaveLength(2);
+    expect(document.getElementById('project-counter')).toHaveTextContent('01 / 02');
 
     await user.click(document.getElementById('filter-webapp')!);
-    expect(document.querySelectorAll('[id^="project-card-"]')).toHaveLength(4);
-
-    await user.click(document.getElementById('inspect-project-nihonnote')!);
-    const dialog = screen.getByRole('dialog');
-    expect(within(dialog).getByText('NihonNote')).toBeInTheDocument();
-    expect(within(dialog).getByRole('link', { name: /Visit Live Site/i })).toHaveAttribute(
+    expect(document.getElementById('project-counter')).toHaveTextContent('01 / 04');
+    expect(canvas).toHaveAttribute('data-active-project', 'nihonnote');
+    expect(document.getElementById('active-project-live')).toHaveAttribute(
       'href',
       'https://japanese-learning-gold.vercel.app',
     );
-    await user.keyboard('{Escape}');
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+
+    await user.click(document.getElementById('project-next')!);
+    expect(canvas).toHaveAttribute('data-active-project', 'school-portal-cms');
+    expect(document.getElementById('project-counter')).toHaveTextContent('02 / 04');
+
+    await user.click(screen.getByRole('button', { name: 'Mock 3D Cycle Project' }));
+    expect(canvas).toHaveAttribute('data-active-project', 'berkabar');
   });
 
-  it('opens contact modal and validates empty submission', async () => {
+  it('shows direct contact links and validates empty message form submission', async () => {
     const user = userEvent.setup();
     render(<App />);
 
-    await user.click(document.getElementById('contact-open-modal')!);
-    const dialog = screen.getByRole('dialog');
-    expect(within(dialog).getByText('Contact Me')).toBeInTheDocument();
+    await user.click(document.getElementById('nav-tab-contact')!);
+    expect(screen.getByText('achmadsolehuddin230@gmail.com')).toBeInTheDocument();
 
+    await user.click(document.getElementById('contact-tab-form')!);
     await user.click(document.getElementById('contact-submit')!);
-    expect(within(dialog).getByRole('alert')).toHaveTextContent(
+    expect(screen.getByRole('alert')).toHaveTextContent(
       'Please fill in your name, email, and message.',
     );
-
-    await user.click(document.getElementById('contact-modal-close')!);
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 });
